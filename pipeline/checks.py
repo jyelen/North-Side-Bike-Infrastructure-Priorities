@@ -95,6 +95,8 @@ def main():
         fail(f'Only {matched:.0%} of segments matched an IDOT road record (normally all of them).')
     if 'trails' in D and not D['trails']:
         fail('No off-street trails found; the trail download is probably wrong.')
+    if 'saved copy' in str(meta.get('acs_source', '')):
+        warn('Census data came from the saved copy because the live Census download failed.')
     if 'saved copy' in str(D['meta'].get('trails_source', '')):
         warn('Off-street trails came from the saved copy because the live OpenStreetMap download failed.')
     if not any(s['t'] == 'P' for s in segs):

@@ -74,6 +74,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add index.html data/build/bikenet_data.json data/build/refresh_report.md data/build/build_report.json \
                   data/build/unserved_segments.geojson data/build/ward_layer_summary.csv data/build/raw_meta.json data/build/trails.geojson
+          git add data/static/acs 2>/dev/null || true   # saved copy of the Census data, for days the Census site is down
           git commit -q -m "Data refresh $DAY"
           git push -f origin "$BRANCH"
           {

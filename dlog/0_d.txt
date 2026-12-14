@@ -1,0 +1,248 @@
+﻿2026-12-14T21:41:02.9361925Z Current runner version: '2.338.2'
+2026-12-14T21:41:02.9389782Z ##[group]Runner Image Provisioner
+2026-12-14T21:41:02.9390927Z Hosted Compute Agent
+2026-12-14T21:41:02.9391616Z Version: 20261111.635
+2026-12-14T21:41:02.9392545Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T21:41:02.9393402Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T21:41:02.9394243Z Worker ID: {5e2714d1-2b00-4d5b-b3bb-0be65dca38e9}
+2026-12-14T21:41:02.9395073Z Region: eastus2
+2026-12-14T21:41:02.9395839Z Cloud: Azure
+2026-12-14T21:41:02.9396494Z ##[endgroup]
+2026-12-14T21:41:02.9398243Z ##[group]Operating System
+2026-12-14T21:41:02.9398982Z Ubuntu
+2026-12-14T21:41:02.9399719Z 26.04.1
+2026-12-14T21:41:02.9400330Z LTS
+2026-12-14T21:41:02.9401197Z ##[endgroup]
+2026-12-14T21:41:02.9401888Z ##[group]Runner Image
+2026-12-14T21:41:02.9403044Z Image: ubuntu-26.04
+2026-12-14T21:41:02.9403821Z Version: 20261129.15.1
+2026-12-14T21:41:02.9405473Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T21:41:02.9407531Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T21:41:02.9408826Z ##[endgroup]
+2026-12-14T21:41:02.9410408Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T21:41:02.9412959Z Contents: read
+2026-12-14T21:41:02.9413745Z Metadata: read
+2026-12-14T21:41:02.9414510Z Packages: read
+2026-12-14T21:41:02.9415185Z ##[endgroup]
+2026-12-14T21:41:02.9417572Z Secret source: Actions
+2026-12-14T21:41:02.9418734Z Cache mode: write
+2026-12-14T21:41:02.9419584Z Prepare workflow directory
+2026-12-14T21:41:03.0402683Z Prepare all required actions
+2026-12-14T21:41:03.0578457Z Complete job name: d
+2026-12-14T21:41:03.1889182Z ##[group]Run for y in 2024 2025; do for t in b01003 b08301 b25044 c17002; do
+2026-12-14T21:41:03.1890486Z [36;1mfor y in 2024 2025; do for t in b01003 b08301 b25044 c17002; do[0m
+2026-12-14T21:41:03.1892276Z [36;1m  u="https://www2.census.gov/programs-surveys/acs/summary_file/$y/table-based-SF/data/5YRData/acsdt5y$y-$t.dat"[0m
+2026-12-14T21:41:03.1893698Z [36;1m  for k in 1 2 3; do[0m
+2026-12-14T21:41:03.1894405Z [36;1m    echo "== $y $t try $k"[0m
+2026-12-14T21:41:03.1895973Z [36;1m    curl -sS -L -m 60 -r 0-400 -D hdr.txt -o body.txt -w "code=%{http_code} type=%{content_type} size=%{size_download} url=%{url_effective}\n" "$u" || true[0m
+2026-12-14T21:41:03.1897981Z [36;1m    grep -i "^HTTP\|content-type\|content-encoding\|location\|server" hdr.txt | tr -d '\r'[0m
+2026-12-14T21:41:03.1899139Z [36;1m    head -c 300 body.txt | cat -v; echo[0m
+2026-12-14T21:41:03.1899920Z [36;1m    sleep 3[0m
+2026-12-14T21:41:03.1900691Z [36;1m  done[0m
+2026-12-14T21:41:03.1901347Z [36;1mdone; done[0m
+2026-12-14T21:41:03.1901973Z [36;1mecho "== dir listing"[0m
+2026-12-14T21:41:03.1903638Z [36;1mcurl -sS -m 60 "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/" | grep -o 'acsdt5y2025-b0100[0-9]*\.dat' | head -3[0m
+2026-12-14T21:41:03.1905906Z [36;1mcurl -sS -m 60 "https://www2.census.gov/programs-surveys/acs/summary_file/" | grep -o 'href="[0-9]\{4\}/' | tail -4[0m
+2026-12-14T21:41:03.2231219Z shell: /usr/bin/bash -e {0}
+2026-12-14T21:41:03.2232223Z ##[endgroup]
+2026-12-14T21:41:03.2429378Z == 2024 b01003 try 1
+2026-12-14T21:41:03.3389590Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat
+2026-12-14T21:41:03.3423658Z HTTP/2 206 
+2026-12-14T21:41:03.3424242Z x-content-type-options: nosniff
+2026-12-14T21:41:03.3424933Z server: cloudflare
+2026-12-14T21:41:03.3456976Z GEO_ID|B01003_E001|B01003_M001
+2026-12-14T21:41:03.3457835Z 0100000US|334922499|-555555555
+2026-12-14T21:41:03.3458588Z 0100089US|1053712|13108
+2026-12-14T21:41:03.3462211Z 0100090US|1587|466
+2026-12-14T21:41:03.3462805Z 0100091US|2631117|2727
+2026-12-14T21:41:03.3463442Z 0100092US|55684|1155
+2026-12-14T21:41:03.3464029Z 0100093US|276152|1233
+2026-12-14T21:41:03.3464629Z 0100094US|1125534|6846
+2026-12-14T21:41:03.3465620Z 0100095US|42212|2728
+2026-12-14T21:41:03.3466218Z 01000A0US|317015024|615
+2026-12-14T21:41:03.3466844Z 01000C0US|288944434|377
+2026-12-14T21:41:03.3467786Z 01000C1US|111370228|13214
+2026-12-14T21:41:03.3471237Z 01000C2US|1
+2026-12-14T21:41:06.3492668Z == 2024 b01003 try 2
+2026-12-14T21:41:06.4592430Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat
+2026-12-14T21:41:06.4623568Z HTTP/2 206 
+2026-12-14T21:41:06.4624374Z x-content-type-options: nosniff
+2026-12-14T21:41:06.4625044Z server: cloudflare
+2026-12-14T21:41:06.4648300Z GEO_ID|B01003_E001|B01003_M001
+2026-12-14T21:41:06.4649227Z 0100000US|334922499|-555555555
+2026-12-14T21:41:06.4649866Z 0100089US|1053712|13108
+2026-12-14T21:41:06.4650869Z 0100090US|1587|466
+2026-12-14T21:41:06.4651682Z 0100091US|2631117|2727
+2026-12-14T21:41:06.4652526Z 0100092US|55684|1155
+2026-12-14T21:41:06.4653363Z 0100093US|276152|1233
+2026-12-14T21:41:06.4654242Z 0100094US|1125534|6846
+2026-12-14T21:41:06.4655144Z 0100095US|42212|2728
+2026-12-14T21:41:06.4656021Z 01000A0US|317015024|615
+2026-12-14T21:41:06.4656946Z 01000C0US|288944434|377
+2026-12-14T21:41:06.4657686Z 01000C1US|111370228|13214
+2026-12-14T21:41:06.4658390Z 01000C2US|1
+2026-12-14T21:41:09.4682461Z == 2024 b01003 try 3
+2026-12-14T21:41:09.5114035Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat
+2026-12-14T21:41:09.5143618Z HTTP/2 206 
+2026-12-14T21:41:09.5144025Z x-content-type-options: nosniff
+2026-12-14T21:41:09.5144399Z server: cloudflare
+2026-12-14T21:41:09.5167847Z GEO_ID|B01003_E001|B01003_M001
+2026-12-14T21:41:09.5168500Z 0100000US|334922499|-555555555
+2026-12-14T21:41:09.5168859Z 0100089US|1053712|13108
+2026-12-14T21:41:09.5169099Z 0100090US|1587|466
+2026-12-14T21:41:09.5169321Z 0100091US|2631117|2727
+2026-12-14T21:41:09.5169537Z 0100092US|55684|1155
+2026-12-14T21:41:09.5169812Z 0100093US|276152|1233
+2026-12-14T21:41:09.5170180Z 0100094US|1125534|6846
+2026-12-14T21:41:09.5170540Z 0100095US|42212|2728
+2026-12-14T21:41:09.5171114Z 01000A0US|317015024|615
+2026-12-14T21:41:09.5171533Z 01000C0US|288944434|377
+2026-12-14T21:41:09.5171861Z 01000C1US|111370228|13214
+2026-12-14T21:41:09.5175074Z 01000C2US|1
+2026-12-14T21:41:12.5201743Z == 2024 b08301 try 1
+2026-12-14T21:41:12.6537793Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat
+2026-12-14T21:41:12.6568985Z HTTP/2 206 
+2026-12-14T21:41:12.6569272Z x-content-type-options: nosniff
+2026-12-14T21:41:12.6569500Z server: cloudflare
+2026-12-14T21:41:12.6601664Z GEO_ID|B08301_E001|B08301_M001|B08301_E002|B08301_M002|B08301_E003|B08301_M003|B08301_E004|B08301_M004|B08301_E005|B08301_M005|B08301_E006|B08301_M006|B08301_E007|B08301_M007|B08301_E008|B08301_M008|B08301_E009|B08301_M009|B08301_E010|B08301_M010|B08301_E011|B08301_M011|B08301_E012|B08301_M012|B0830
+2026-12-14T21:41:15.6625851Z == 2024 b08301 try 2
+2026-12-14T21:41:15.7244995Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat
+2026-12-14T21:41:15.7277390Z HTTP/2 206 
+2026-12-14T21:41:15.7277698Z x-content-type-options: nosniff
+2026-12-14T21:41:15.7277920Z server: cloudflare
+2026-12-14T21:41:15.7307356Z GEO_ID|B08301_E001|B08301_M001|B08301_E002|B08301_M002|B08301_E003|B08301_M003|B08301_E004|B08301_M004|B08301_E005|B08301_M005|B08301_E006|B08301_M006|B08301_E007|B08301_M007|B08301_E008|B08301_M008|B08301_E009|B08301_M009|B08301_E010|B08301_M010|B08301_E011|B08301_M011|B08301_E012|B08301_M012|B0830
+2026-12-14T21:41:18.7334728Z == 2024 b08301 try 3
+2026-12-14T21:41:18.7810746Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat
+2026-12-14T21:41:18.7840441Z HTTP/2 206 
+2026-12-14T21:41:18.7840862Z x-content-type-options: nosniff
+2026-12-14T21:41:18.7841185Z server: cloudflare
+2026-12-14T21:41:18.7870819Z GEO_ID|B08301_E001|B08301_M001|B08301_E002|B08301_M002|B08301_E003|B08301_M003|B08301_E004|B08301_M004|B08301_E005|B08301_M005|B08301_E006|B08301_M006|B08301_E007|B08301_M007|B08301_E008|B08301_M008|B08301_E009|B08301_M009|B08301_E010|B08301_M010|B08301_E011|B08301_M011|B08301_E012|B08301_M012|B0830
+2026-12-14T21:41:21.7897251Z == 2024 b25044 try 1
+2026-12-14T21:41:21.9128656Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat
+2026-12-14T21:41:21.9161620Z HTTP/2 206 
+2026-12-14T21:41:21.9162053Z x-content-type-options: nosniff
+2026-12-14T21:41:21.9162566Z server: cloudflare
+2026-12-14T21:41:21.9197289Z GEO_ID|B25044_E001|B25044_M001|B25044_E002|B25044_M002|B25044_E003|B25044_M003|B25044_E004|B25044_M004|B25044_E005|B25044_M005|B25044_E006|B25044_M006|B25044_E007|B25044_M007|B25044_E008|B25044_M008|B25044_E009|B25044_M009|B25044_E010|B25044_M010|B25044_E011|B25044_M011|B25044_E012|B25044_M012|B2504
+2026-12-14T21:41:24.9224703Z == 2024 b25044 try 2
+2026-12-14T21:41:24.9960231Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat
+2026-12-14T21:41:24.9991386Z HTTP/2 206 
+2026-12-14T21:41:24.9991624Z x-content-type-options: nosniff
+2026-12-14T21:41:24.9991845Z server: cloudflare
+2026-12-14T21:41:25.0032754Z GEO_ID|B25044_E001|B25044_M001|B25044_E002|B25044_M002|B25044_E003|B25044_M003|B25044_E004|B25044_M004|B25044_E005|B25044_M005|B25044_E006|B25044_M006|B25044_E007|B25044_M007|B25044_E008|B25044_M008|B25044_E009|B25044_M009|B25044_E010|B25044_M010|B25044_E011|B25044_M011|B25044_E012|B25044_M012|B2504
+2026-12-14T21:41:28.0051811Z == 2024 b25044 try 3
+2026-12-14T21:41:28.0684811Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat
+2026-12-14T21:41:28.0768323Z HTTP/2 206 
+2026-12-14T21:41:28.0768745Z x-content-type-options: nosniff
+2026-12-14T21:41:28.0769315Z server: cloudflare
+2026-12-14T21:41:28.0770437Z GEO_ID|B25044_E001|B25044_M001|B25044_E002|B25044_M002|B25044_E003|B25044_M003|B25044_E004|B25044_M004|B25044_E005|B25044_M005|B25044_E006|B25044_M006|B25044_E007|B25044_M007|B25044_E008|B25044_M008|B25044_E009|B25044_M009|B25044_E010|B25044_M010|B25044_E011|B25044_M011|B25044_E012|B25044_M012|B2504
+2026-12-14T21:41:31.0781806Z == 2024 c17002 try 1
+2026-12-14T21:41:31.1271808Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat
+2026-12-14T21:41:31.1302876Z HTTP/2 206 
+2026-12-14T21:41:31.1303290Z x-content-type-options: nosniff
+2026-12-14T21:41:31.1303643Z server: cloudflare
+2026-12-14T21:41:31.1329333Z GEO_ID|C17002_E001|C17002_M001|C17002_E002|C17002_M002|C17002_E003|C17002_M003|C17002_E004|C17002_M004|C17002_E005|C17002_M005|C17002_E006|C17002_M006|C17002_E007|C17002_M007|C17002_E008|C17002_M008
+2026-12-14T21:41:31.1334576Z 0100000US|327079188|15021|19657810|132385|21077851|159644|12034346|85455|13010582|85216|18262904|8347
+2026-12-14T21:41:34.1360955Z == 2024 c17002 try 2
+2026-12-14T21:41:34.1902910Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat
+2026-12-14T21:41:34.1934922Z HTTP/2 206 
+2026-12-14T21:41:34.1935221Z x-content-type-options: nosniff
+2026-12-14T21:41:34.1935541Z server: cloudflare
+2026-12-14T21:41:34.1959572Z GEO_ID|C17002_E001|C17002_M001|C17002_E002|C17002_M002|C17002_E003|C17002_M003|C17002_E004|C17002_M004|C17002_E005|C17002_M005|C17002_E006|C17002_M006|C17002_E007|C17002_M007|C17002_E008|C17002_M008
+2026-12-14T21:41:34.1965347Z 0100000US|327079188|15021|19657810|132385|21077851|159644|12034346|85455|13010582|85216|18262904|8347
+2026-12-14T21:41:37.1991927Z == 2024 c17002 try 3
+2026-12-14T21:41:37.2677759Z code=206 type= size=401 url=https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat
+2026-12-14T21:41:37.2708921Z HTTP/2 206 
+2026-12-14T21:41:37.2709196Z x-content-type-options: nosniff
+2026-12-14T21:41:37.2709509Z server: cloudflare
+2026-12-14T21:41:37.2734015Z GEO_ID|C17002_E001|C17002_M001|C17002_E002|C17002_M002|C17002_E003|C17002_M003|C17002_E004|C17002_M004|C17002_E005|C17002_M005|C17002_E006|C17002_M006|C17002_E007|C17002_M007|C17002_E008|C17002_M008
+2026-12-14T21:41:37.2739510Z 0100000US|327079188|15021|19657810|132385|21077851|159644|12034346|85455|13010582|85216|18262904|8347
+2026-12-14T21:41:40.2766925Z == 2025 b01003 try 1
+2026-12-14T21:41:40.3843835Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b01003.dat
+2026-12-14T21:41:40.3876439Z HTTP/2 401 
+2026-12-14T21:41:40.3876712Z content-type: text/html
+2026-12-14T21:41:40.3877008Z x-content-type-options: nosniff
+2026-12-14T21:41:40.3877314Z server: cloudflare
+2026-12-14T21:41:40.3909804Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:43.3941068Z == 2025 b01003 try 2
+2026-12-14T21:41:43.4604583Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b01003.dat
+2026-12-14T21:41:43.4636253Z HTTP/2 401 
+2026-12-14T21:41:43.4636517Z content-type: text/html
+2026-12-14T21:41:43.4636822Z x-content-type-options: nosniff
+2026-12-14T21:41:43.4637399Z server: cloudflare
+2026-12-14T21:41:43.4667321Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:46.4693806Z == 2025 b01003 try 3
+2026-12-14T21:41:46.5318428Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b01003.dat
+2026-12-14T21:41:46.5349791Z HTTP/2 401 
+2026-12-14T21:41:46.5350276Z content-type: text/html
+2026-12-14T21:41:46.5350712Z x-content-type-options: nosniff
+2026-12-14T21:41:46.5350949Z server: cloudflare
+2026-12-14T21:41:46.5380993Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:49.5406690Z == 2025 b08301 try 1
+2026-12-14T21:41:49.7548303Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b08301.dat
+2026-12-14T21:41:49.7584448Z HTTP/2 401 
+2026-12-14T21:41:49.7584715Z content-type: text/html
+2026-12-14T21:41:49.7584934Z x-content-type-options: nosniff
+2026-12-14T21:41:49.7585146Z server: cloudflare
+2026-12-14T21:41:49.7614874Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:52.7641096Z == 2025 b08301 try 2
+2026-12-14T21:41:52.9728827Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b08301.dat
+2026-12-14T21:41:52.9761697Z HTTP/2 401 
+2026-12-14T21:41:52.9761941Z content-type: text/html
+2026-12-14T21:41:52.9762229Z x-content-type-options: nosniff
+2026-12-14T21:41:52.9762541Z server: cloudflare
+2026-12-14T21:41:52.9792773Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:55.9818100Z == 2025 b08301 try 3
+2026-12-14T21:41:56.0555365Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b08301.dat
+2026-12-14T21:41:56.0587106Z HTTP/2 401 
+2026-12-14T21:41:56.0587372Z content-type: text/html
+2026-12-14T21:41:56.0587664Z x-content-type-options: nosniff
+2026-12-14T21:41:56.0587992Z server: cloudflare
+2026-12-14T21:41:56.0617972Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:41:59.0643778Z == 2025 b25044 try 1
+2026-12-14T21:41:59.2684280Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b25044.dat
+2026-12-14T21:41:59.2716938Z HTTP/2 401 
+2026-12-14T21:41:59.2717217Z content-type: text/html
+2026-12-14T21:41:59.2717519Z x-content-type-options: nosniff
+2026-12-14T21:41:59.2717836Z server: cloudflare
+2026-12-14T21:41:59.2752554Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:02.2777159Z == 2025 b25044 try 2
+2026-12-14T21:42:02.5207048Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b25044.dat
+2026-12-14T21:42:02.5239322Z HTTP/2 401 
+2026-12-14T21:42:02.5239583Z content-type: text/html
+2026-12-14T21:42:02.5239878Z x-content-type-options: nosniff
+2026-12-14T21:42:02.5240189Z server: cloudflare
+2026-12-14T21:42:02.5269838Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:05.5295035Z == 2025 b25044 try 3
+2026-12-14T21:42:05.6245833Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b25044.dat
+2026-12-14T21:42:05.6277654Z HTTP/2 401 
+2026-12-14T21:42:05.6277899Z content-type: text/html
+2026-12-14T21:42:05.6278157Z x-content-type-options: nosniff
+2026-12-14T21:42:05.6278417Z server: cloudflare
+2026-12-14T21:42:05.6308859Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:08.6334082Z == 2025 c17002 try 1
+2026-12-14T21:42:09.3739741Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-c17002.dat
+2026-12-14T21:42:09.3772176Z HTTP/2 401 
+2026-12-14T21:42:09.3772434Z content-type: text/html
+2026-12-14T21:42:09.3772744Z x-content-type-options: nosniff
+2026-12-14T21:42:09.3773063Z server: cloudflare
+2026-12-14T21:42:09.3803390Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:12.3829704Z == 2025 c17002 try 2
+2026-12-14T21:42:12.5780844Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-c17002.dat
+2026-12-14T21:42:12.5813290Z HTTP/2 401 
+2026-12-14T21:42:12.5813565Z content-type: text/html
+2026-12-14T21:42:12.5813868Z x-content-type-options: nosniff
+2026-12-14T21:42:12.5814179Z server: cloudflare
+2026-12-14T21:42:12.5844576Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:15.5871520Z == 2025 c17002 try 3
+2026-12-14T21:42:15.8295888Z code=401 type=text/html size=15476 url=https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-c17002.dat
+2026-12-14T21:42:15.8328617Z HTTP/2 401 
+2026-12-14T21:42:15.8328910Z content-type: text/html
+2026-12-14T21:42:15.8329206Z x-content-type-options: nosniff
+2026-12-14T21:42:15.8329486Z server: cloudflare
+2026-12-14T21:42:15.8358925Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><!--Each page must contain this info, per OMB, update info as neccessary--><meta http-equiv="Content-Type"
+2026-12-14T21:42:18.8385402Z == dir listing
+2026-12-14T21:42:19.0082874Z href="2022/
+2026-12-14T21:42:19.0083132Z href="2023/
+2026-12-14T21:42:19.0083341Z href="2024/
+2026-12-14T21:42:19.0083890Z href="2025/
+2026-12-14T21:42:19.0228508Z Cleaning up orphan processes
