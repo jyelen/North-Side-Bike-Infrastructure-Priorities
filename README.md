@@ -49,6 +49,7 @@ GitHub turns off scheduled runs after 60 days with no activity in the repository
 
 ## Not refreshed automatically
 
+- **`data/static/acs/`**: last good Census download (block group numbers and Cook County shapes). Refreshed automatically when a new Census year comes out; used only if the Census site can't be read, and the report says so.
 - **`data/manual/manual_segments.json`**: facilities reported in the news but not yet in CDOT's file. The check report flags entries that CDOT's file now covers, so they can be removed.
 - **`data/static/bike_route_snapshots.json`**: archived city bike maps (2014–2022) used for segment history.
 - Fatality stories, cost assumptions, weights and research sources live in `src/template.html` and are edited by hand.

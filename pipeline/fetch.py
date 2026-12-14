@@ -286,14 +286,35 @@ def acs_summary_file(year, table):
     url = (f'https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/'
            f'5YRData/acsdt5y{year}-{table.lower()}.dat')
     prefix = f'1500000US{STATE}{COUNTY}'
-    with S.get(url, stream=True, timeout=600) as r:
-        if r.status_code != 200:
-            return None
-        r.encoding = 'utf-8'
-        lines = r.iter_lines(decode_unicode=True)
-        head = next(lines).split('|')
-        rows = [l.split('|') for l in lines if l.startswith(prefix)]
-    return head, rows
+    last = None
+    for attempt in range(4):
+        if attempt:
+            time.sleep(30 * attempt)
+        try:
+            with S.get(url, stream=True, timeout=600) as r:
+                if r.status_code in (401, 403, 404) and attempt == 0 and year >= TODAY.year - 1:
+                    return None            # this year's release is not published yet
+                if r.status_code != 200:
+                    last = f'HTTP {r.status_code}'
+                    continue
+                r.encoding = 'utf-8'
+                lines = r.iter_lines(decode_unicode=True)
+                first = next(lines, '').lstrip('\ufeff')
+                head = first.split('|')
+                if 'GEO_ID' not in head:
+                    # the Census site sometimes answers with an error or
+                    # "busy" page instead of the file; try again
+                    last = f'unexpected first line {first[:120]!r}'
+                    continue
+                rows = [l.split('|') for l in lines if l.startswith(prefix)]
+            if not rows:
+                last = 'no Cook County rows'
+                continue
+            return head, rows
+        except requests.RequestException as e:
+            last = str(e)
+        log(f'   {table} {year}: attempt {attempt + 1} failed ({last})')
+    raise RuntimeError(f'Census file {table} {year} could not be read: {last}')
 
 
 def acs_api(year, key):
@@ -309,8 +330,54 @@ def acs_api(year, key):
 
 
 def f_acs(M):
-    """ACS 5-year estimates by block group. Uses the Census API if a key is set
-    (CENSUS_API_KEY), otherwise the downloadable summary files."""
+    """ACS 5-year estimates by block group, plus block group shapes. If the
+    Census site cannot be read, reuse the saved copy in data/static/acs/ (the
+    data only changes once a year) and say so in the report."""
+    import shutil
+    from config import STATIC
+    saved = STATIC / 'acs'
+    try:
+        info = _f_acs_live(M)
+    except Exception as e:
+        if not (saved / 'acs_bg.csv').exists():
+            raise
+        log(f'   live Census download failed ({e}); using the saved copy')
+        shutil.copy(saved / 'acs_bg.csv', RAW / 'acs_bg.csv')
+        tdir = RAW / 'tiger_bg'
+        tdir.mkdir(exist_ok=True)
+        for old in tdir.glob('*'):
+            old.unlink()
+        for f in saved.glob('tiger_bg_cook.*'):
+            shutil.copy(f, tdir / f.name)
+        sm = json.load(open(saved / 'meta.json'))
+        M['acs_year'] = sm['year']
+        M['acs_source'] = 'saved copy (data/static/acs)'
+        return {'source': 'saved copy', 'year': sm['year'], 'live_error': str(e)[:300]}
+    # keep a copy for days when the Census site is down (rewritten only when the year changes)
+    sm = json.load(open(saved / 'meta.json')) if (saved / 'meta.json').exists() else {}
+    if sm.get('year') != M['acs_year'] or not (saved / 'tiger_bg_cook.shp').exists():
+        import shapefile
+        saved.mkdir(parents=True, exist_ok=True)
+        shutil.copy(RAW / 'acs_bg.csv', saved / 'acs_bg.csv')
+        src = shapefile.Reader(str(next((RAW / 'tiger_bg').glob('*.shp'))))
+        w = shapefile.Writer(str(saved / 'tiger_bg_cook'), shapeType=src.shapeType)
+        w.fields = src.fields[1:]
+        ci = [f[0] for f in src.fields[1:]].index('COUNTYFP')
+        for sr in src.iterShapeRecords():
+            if sr.record[ci] == COUNTY:
+                w.shape(sr.shape)
+                w.record(*sr.record)
+        w.close()
+        prj = next((RAW / 'tiger_bg').glob('*.prj'), None)
+        if prj:
+            shutil.copy(prj, saved / 'tiger_bg_cook.prj')
+        json.dump({'year': M['acs_year'], 'saved': TODAY.isoformat()}, open(saved / 'meta.json', 'w'))
+        info['saved_copy'] = 'updated'
+    M['acs_source'] = 'Census Bureau'
+    return info
+
+
+def _f_acs_live(M):
     import os
     names = list(ACS_TABLES)
     tables = sorted({n.split('_')[0] for n in names})
@@ -326,6 +393,9 @@ def f_acs(M):
         for tb in tables:
             res = acs_summary_file(y, tb)
             if res is None:
+                if got:
+                    # some tables of this year exist but not all: treat as not ready yet
+                    got = {}
                 break
             head, rows = res
             gi = head.index('GEO_ID')
