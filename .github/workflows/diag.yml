@@ -1,0 +1,22 @@
+name: Diagnose ACS
+on:
+  push:
+    branches: [diag-acs]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for y in 2024 2025; do for t in b01003 b08301 b25044 c17002; do
+            u="https://www2.census.gov/programs-surveys/acs/summary_file/$y/table-based-SF/data/5YRData/acsdt5y$y-$t.dat"
+            for k in 1 2 3; do
+              echo "== $y $t try $k"
+              curl -sS -L -m 60 -r 0-400 -D hdr.txt -o body.txt -w "code=%{http_code} type=%{content_type} size=%{size_download} url=%{url_effective}\n" "$u" || true
+              grep -i "^HTTP\|content-type\|content-encoding\|location\|server" hdr.txt | tr -d '\r'
+              head -c 300 body.txt | cat -v; echo
+              sleep 3
+            done
+          done; done
+          echo "== dir listing"
+          curl -sS -m 60 "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/" | grep -o 'acsdt5y2025-b0100[0-9]*\.dat' | head -3
+          curl -sS -m 60 "https://www2.census.gov/programs-surveys/acs/summary_file/" | grep -o 'href="[0-9]\{4\}/' | tail -4
