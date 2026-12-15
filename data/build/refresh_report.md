@@ -1,6 +1,6 @@
 # Data refresh report
 
-Built 2026-12-01. Sources fetched: acs 2026-12-01, bike_routes 2026-12-01, businesses 2026-12-01, crashes 2026-12-01, idot 2026-12-01, l_ridership 2026-12-01, l_stops 2026-12-01, people 2026-12-01, streets 2026-12-01, trails 2026-12-01, wards 2026-12-01, zoning 2026-12-01
+Built 2026-12-15. Sources fetched: acs 2026-12-15, bike_routes 2026-12-15, businesses 2026-12-15, crashes 2026-12-15, idot 2026-12-15, l_ridership 2026-12-15, l_stops 2026-12-15, people 2026-12-15, streets 2026-12-15, trails 2026-12-15, wards 2026-12-15, zoning 2026-12-15
 
 ## Result
 
@@ -15,12 +15,12 @@ Built 2026-12-01. Sources fetched: acs 2026-12-01, bike_routes 2026-12-01, busin
 | Painted/buffered/shared miles | 47.1 | 47.1 |
 | Major-street miles with no facility | 64.1 | 64.1 |
 | Off-street trail miles | 13.5 | 13.5 |
-| People injured walking/biking (map) | 3837 | 3915 |
-| Killed or seriously injured (map) | 550 | 555 |
-| Killed (map) | 33 | 34 |
-| Crash data through | 2026-10-18 | 2026-11-29 |
+| People injured walking/biking (map) | 3915 | 3938 |
+| Killed or seriously injured (map) | 555 | 557 |
+| Killed (map) | 34 | 34 |
+| Crash data through | 2026-11-29 | 2026-12-13 |
 | Bike route file dated | 2025-12-16 | 2025-12-16 |
-| Licensed businesses | 5634 | 5654 |
+| Licensed businesses | 5654 | 5590 |
 | Census block groups | 358 | 358 |
 | L stations | 30 | 30 |
 | Census ACS year | 2024 | 2024 |

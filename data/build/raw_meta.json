@@ -1,17 +1,17 @@
 {
  "fetched": {
-  "wards": "2026-12-01",
-  "bike_routes": "2026-12-01",
-  "streets": "2026-12-01",
-  "zoning": "2026-12-01",
-  "crashes": "2026-12-01",
-  "people": "2026-12-01",
-  "businesses": "2026-12-01",
-  "l_stops": "2026-12-01",
-  "l_ridership": "2026-12-01",
-  "acs": "2026-12-01",
-  "idot": "2026-12-01",
-  "trails": "2026-12-01"
+  "wards": "2026-12-15",
+  "bike_routes": "2026-12-15",
+  "streets": "2026-12-15",
+  "zoning": "2026-12-15",
+  "crashes": "2026-12-15",
+  "people": "2026-12-15",
+  "businesses": "2026-12-15",
+  "l_stops": "2026-12-15",
+  "l_ridership": "2026-12-15",
+  "acs": "2026-12-15",
+  "idot": "2026-12-15",
+  "trails": "2026-12-15"
  },
  "counts": {
   "wards": {
@@ -29,13 +29,13 @@
    "features": 5695
   },
   "crashes": {
-   "rows": 187659
+   "rows": 188847
   },
   "people": {
-   "rows": 32038
+   "rows": 32275
   },
   "businesses": {
-   "rows": 7031
+   "rows": 6791
   },
   "l_stops": {
    "rows": 302
@@ -55,7 +55,7 @@
    "service": "TrafficSafety/cis_LocationTool2026"
   },
   "trails": {
-   "ways": 835,
+   "ways": 834,
    "server": "https://overpass-api.de/api/interpreter"
   }
  },
@@ -63,6 +63,7 @@
  "streets_source": "pr57-gg9e",
  "ridership_year": 2025,
  "acs_year": 2024,
+ "acs_source": "Census Bureau",
  "idot_service": "TrafficSafety/cis_LocationTool2026",
  "trails_source": "OpenStreetMap"
 }
